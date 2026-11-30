@@ -1,0 +1,2674 @@
+﻿<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEOMETRY PRO §10 — BY AIARU</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800;900&display=swap');
+
+:root {
+ --ink:#17364a;
+ --green:#128877;
+ --blue:#266eaf;
+ --scale:1;
+}
+
+* {box-sizing:border-box}
+html {scroll-behavior:auto}
+
+body {
+ margin:0;
+ color:var(--ink);
+ font-family:"Noto Sans","Segoe UI",Arial,sans-serif;
+ background:linear-gradient(125deg,#e9f9ef,#e8f4ff 54%,#fff4e8);
+}
+
+button,input,select {font:inherit}
+button {cursor:pointer}
+button:disabled {opacity:.45;cursor:default}
+[hidden] {display:none!important}
+
+/* СОЛ ЖАҚ ПАНЕЛЬ */
+.sidebar {
+ position:fixed;
+ inset:0 auto 0 0;
+ width:296px;
+ background:#fffffffb;
+ padding:15px;
+ z-index:50;
+ border-right:1px solid #d6e8ec;
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+ overflow-y:auto;
+ transition:transform .2s;
+}
+
+.sidebar h2 {
+ font-size:25px;
+ color:#127c7e;
+ font-weight:900;
+ margin:10px 0 0;
+}
+
+.sidebar small {
+ font-weight:800;
+ font-size:12px;
+ color:#637f91;
+}
+
+.nav {
+ display:grid;
+ gap:4px;
+ margin:10px 0;
+}
+
+.nav button {
+ background:transparent;
+ border:0;
+ border-radius:11px;
+ padding:12px;
+ text-align:left;
+ font-size:13px;
+ font-weight:900;
+ color:#416679;
+}
+
+.nav button.active {
+ background:linear-gradient(90deg,#d8f4e6,#e1f0ff);
+ border-left:4px solid #14a18b;
+ color:#0e776f;
+}
+
+.side-btn {
+ width:100%;
+ border:1px solid #c9e1e5;
+ border-radius:11px;
+ text-align:left;
+ padding:11px;
+ background:#e9f5f7;
+ color:#275c73;
+ font-size:13px;
+ font-weight:900;
+}
+
+.side-btn.primary {
+ background:linear-gradient(105deg,#138d7e,#2b7dbc);
+ border:0;
+ color:white;
+}
+
+.side-bottom {
+ margin-top:auto;
+ display:grid;
+ gap:7px;
+}
+
+.side-bottom label {
+ font-size:13px;
+ font-weight:900;
+}
+
+.author {
+ text-align:center;
+ color:#75939f;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
+#zoom {
+ width:100%;
+ accent-color:var(--green);
+}
+
+/* ПАНЕЛЬДІ ЖАСЫРУ */
+.main {
+ margin-left:296px;
+ min-height:100vh;
+ transition:margin-left .2s;
+}
+
+body.panel-hidden .sidebar {
+ transform:translateX(-110%);
+}
+
+body.panel-hidden .main {
+ margin-left:0;
+}
+
+#restore {
+ display:none;
+ position:fixed;
+ top:15px;
+ left:12px;
+ background:var(--green);
+ color:white;
+ border:0;
+ padding:9px 15px;
+ border-radius:11px;
+ font-size:20px;
+ z-index:70;
+}
+
+body.panel-hidden #restore {display:block}
+body.panel-hidden .top {padding-left:77px}
+
+/* ЖОҒАРҒЫ БӨЛІК */
+.top {
+ position:sticky;
+ top:0;
+ z-index:30;
+ display:flex;
+ gap:12px;
+ align-items:center;
+ padding:12px 23px;
+ min-height:70px;
+ background:#ffffffec;
+ border-bottom:1px solid #d6e8ec;
+}
+
+.top strong {
+ color:#117b7d;
+ font-weight:900;
+ font-size:17px;
+}
+
+.top-right {
+ margin-left:auto;
+ display:flex;
+ gap:8px;
+}
+
+.timer,.clock {
+ white-space:nowrap;
+ background:white;
+ border:1px solid #d2e7e9;
+ border-radius:10px;
+ padding:9px 12px;
+ font-size:16px;
+ font-weight:900;
+}
+
+.timer {color:#168977}
+.clock {color:#276ead}
+
+.progress {
+ height:5px;
+ background:#e1eff1;
+}
+
+.progress div {
+ height:100%;
+ background:linear-gradient(90deg,#15a88d,#55a8e1);
+ transition:width .2s;
+}
+
+/* САБАҚ БЕТТЕРІ */
+.slide {
+ width:min(1180px,95%);
+ margin:25px auto 38px;
+ font-size:calc(23px * var(--scale));
+ font-weight:750;
+ line-height:1.75;
+ overflow-wrap:anywhere;
+}
+
+.slide h1 {
+ font-size:1.88em;
+ line-height:1.26;
+ font-weight:900;
+ color:#114866;
+ margin:14px 0 24px;
+}
+
+.slide h2 {
+ font-size:1.38em;
+ line-height:1.32;
+ font-weight:900;
+ color:#145c7b;
+ margin:0 0 14px;
+}
+
+.slide h3 {
+ font-size:1.07em;
+ color:#128273;
+ font-weight:900;
+}
+
+.slide p,.slide li {
+ line-height:1.83;
+}
+
+.eyebrow {
+ display:inline-block;
+ border-radius:100px;
+ padding:8px 15px;
+ background:#d9f5e8;
+ color:#0b8171;
+ font-size:.67em;
+ font-weight:900;
+}
+
+.card {
+ border:1px solid white;
+ background:#fffffff2;
+ border-radius:22px;
+ padding:27px;
+ margin:19px 0;
+ box-shadow:0 12px 30px #23617d14;
+}
+
+.hero {
+ background:linear-gradient(115deg,#e2f8eb,#e1f2ff,#fff0e7);
+ padding:39px;
+}
+
+.green {
+ background:linear-gradient(110deg,#e6faef,#fff);
+}
+
+.blue {
+ background:linear-gradient(110deg,#e5f3ff,#fff);
+}
+
+.note {
+ background:#fff8e5;
+ border-left:5px solid #e4b051;
+ padding:19px 21px;
+ border-radius:0 13px 13px 0;
+ margin:17px 0;
+}
+
+.muted {color:#517384}
+
+.chips,.actions {
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:16px 0;
+}
+
+.chip {
+ display:inline-block;
+ background:white;
+ border:1px solid #d4e5e8;
+ border-radius:50px;
+ padding:8px 14px;
+ font-size:.76em;
+ font-weight:900;
+}
+
+.action {
+ border:1px solid #cce1e6;
+ border-radius:12px;
+ background:#e7f5f7;
+ padding:12px 19px;
+ font-size:.8em;
+ font-weight:900;
+ color:#275f75;
+}
+
+.action.primary {
+ background:linear-gradient(105deg,#108b7b,#277cbc);
+ color:white;
+ border:0;
+}
+
+.plan {
+ display:grid;
+ grid-template-columns:105px 1fr;
+ gap:13px;
+ border-bottom:1px solid #e2edef;
+ padding:13px 0;
+}
+
+.plan b {color:#148676}
+
+/* ГЕОМЕТРИЯЛЫҚ СЫЗБАЛАР */
+.figure {
+ display:block;
+ width:100%;
+ background:white;
+ border:1px solid #d5e8ec;
+ border-radius:22px;
+ padding:18px;
+ margin:22px 0;
+ box-shadow:0 10px 28px #24607813;
+}
+
+.figure svg {
+ display:block;
+ width:100%;
+ height:auto;
+ max-height:510px;
+}
+
+.figure figcaption {
+ text-align:center;
+ font-size:.73em;
+ color:#4d7080;
+ font-weight:800;
+ margin-top:12px;
+}
+
+/* ДӘПТЕРДЕГІ ФОРМУЛАЛАР */
+.math {
+ font-family:"Cambria Math","DejaVu Serif",Georgia,serif;
+ text-align:center;
+ font-weight:700;
+ font-size:1.3em;
+ color:#1568a0;
+ line-height:1.6;
+ white-space:normal;
+}
+
+.formula-box {
+ padding:18px 12px;
+ margin:17px 0;
+ border-radius:15px;
+ background:linear-gradient(105deg,#e5f3ff,#ebfaf4);
+ overflow-x:auto;
+}
+
+.frac {
+ display:inline-flex;
+ flex-direction:column;
+ vertical-align:middle;
+ align-items:stretch;
+ text-align:center;
+ white-space:nowrap;
+ line-height:1.14;
+ margin:0 .15em;
+ font-size:.9em;
+}
+
+.frac .num {
+ display:block;
+ padding:0 .22em .1em;
+ border-bottom:3px solid currentColor;
+}
+
+.frac .den {
+ display:block;
+ padding:.12em .22em 0;
+}
+
+sup,sub {font-size:.65em}
+
+/* ЕСЕПТЕР */
+.answer {
+ background:#e1f8ec;
+ border:2px solid #bce7d0;
+ border-radius:15px;
+ padding:18px;
+ margin-top:13px;
+}
+
+.problem {
+ border-bottom:1px solid #dcecee;
+ padding:18px 0;
+}
+
+.problem:last-child {border:0}
+
+/* КОНСПЕКТ */
+.notebook {
+ background:repeating-linear-gradient(
+  to bottom,
+  #fffefb 0,
+  #fffefb 45px,
+  #e1edf5 46px,
+  #fffefb 47px
+ )!important;
+ border-left:7px solid #e7a6a6;
+}
+
+.note-item {
+ background:#fffffff1;
+ border:1px solid #d8e9ed;
+ border-radius:14px;
+ display:flex;
+ gap:13px;
+ margin:12px 0;
+ padding:16px;
+}
+
+.note-num {
+ display:grid;
+ place-items:center;
+ flex:0 0 44px;
+ height:44px;
+ border-radius:12px;
+ background:linear-gradient(110deg,#148b7b,#2a78b6);
+ color:white;
+ font-size:18px;
+ font-weight:900;
+}
+
+.note-item h3 {margin:0 0 7px}
+.note-item p {margin:0;font-size:.94em}
+
+/* ОҚУШЫЛАР */
+.student {
+ font-size:2em;
+ color:#0c8978;
+ font-weight:900;
+}
+
+.tags {
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ margin:20px 0;
+}
+
+.tag {
+ display:inline-block;
+ background:#ecf5f8;
+ border:1px solid #d4e4e8;
+ border-radius:10px;
+ padding:9px 12px;
+ font-size:.7em;
+ font-weight:900;
+}
+
+.tag.done {
+ background:#d8f5e6;
+ color:#117b62;
+}
+
+/* ИНТЕРАКТИВТІ ТЕСТ */
+.option {
+ display:block;
+ width:100%;
+ text-align:left;
+ font-size:.9em;
+ font-weight:900;
+ padding:13px 15px;
+ margin:9px 0;
+ background:white;
+ color:var(--ink);
+ border:2px solid #dbe8ec;
+ border-radius:12px;
+}
+
+.option.selected {
+ background:#e3f2ff;
+ border-color:#58a1d5;
+}
+
+.option.correct {
+ background:#ddf7e8;
+ border-color:#22a27b;
+}
+
+.option.wrong {
+ background:#ffeded;
+ border-color:#df7777;
+}
+
+/* БАҒАЛАУ */
+.grade-row {
+ display:grid;
+ grid-template-columns:1fr 110px 175px;
+ gap:10px;
+ padding:12px 0;
+ border-bottom:1px solid #e0edef;
+ align-items:center;
+}
+
+.grade-row input {
+ width:100%;
+ min-width:0;
+ padding:10px;
+ border:1px solid #cfdee4;
+ border-radius:9px;
+}
+
+.grade-row span {
+ font-size:.72em;
+ color:#557180;
+}
+
+/* ТӨМЕНГІ БАТЫРМАЛАР */
+.footer {
+ position:sticky;
+ bottom:0;
+ z-index:25;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:9px;
+ padding:11px 22px;
+ border-top:1px solid #d6e7eb;
+ background:#ffffffef;
+}
+
+.footer b {
+ color:#859da7;
+ letter-spacing:2px;
+ font-size:12px;
+}
+
+.footer button {
+ background:white;
+ border:1px solid #cde1e5;
+ color:#245d75;
+ border-radius:10px;
+ padding:11px 18px;
+ font-weight:900;
+}
+
+.footer button.primary {
+ background:#138b7b;
+ color:white;
+ border:0;
+}
+
+/* ЕКІ КАЛЬКУЛЯТОР */
+.calc {
+ display:none;
+ position:fixed;
+ top:112px;
+ left:325px;
+ z-index:110;
+ width:226px;
+ padding:8px;
+ border:1px solid #bddce3;
+ border-radius:15px;
+ background:#f8fcff;
+ box-shadow:0 15px 37px #184c6860;
+ touch-action:none;
+ user-select:none;
+ font-size:12px;
+}
+
+.calc.science {width:267px}
+.calc.visible {display:block}
+
+.calc-head {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:6px;
+ color:#28718a;
+ font-weight:900;
+ cursor:grab;
+}
+
+.calc-head button {
+ border:0;
+ background:#ffe1e4;
+ border-radius:7px;
+ padding:4px 9px;
+ color:#a84d57;
+}
+
+.calc-screen {
+ width:100%;
+ font-size:17px;
+ font-weight:900;
+ user-select:text;
+ background:white;
+ border:1px solid #d2e5e9;
+ padding:9px;
+ border-radius:9px;
+ text-align:right;
+ color:#1c475f;
+}
+
+.calc-keys {
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:5px;
+ margin-top:7px;
+}
+
+.calc.science .calc-keys {
+ grid-template-columns:repeat(5,minmax(0,1fr));
+}
+
+.calc-key {
+ min-width:0;
+ min-height:34px;
+ border-radius:7px;
+ border:1px solid #dbe9ed;
+ background:white;
+ color:#255468;
+ padding:3px;
+ font-size:12px;
+ font-weight:900;
+}
+
+.calc-key.equal {
+ background:#168a7c;
+ color:white;
+}
+
+.calc-key.operator {background:#e1f1fa}
+
+.calc-note {
+ margin:6px 2px;
+ color:#64808c;
+ font-size:11px;
+ font-weight:800;
+}
+
+.calc-mode {
+ border:1px solid #cbdfe6;
+ background:white;
+ border-radius:7px;
+ font-size:11px;
+ padding:4px 6px;
+}
+
+/* СЫЗУ ТАҚТАСЫ */
+#openBoard {
+ position:fixed;
+ top:91px;
+ right:17px;
+ z-index:35;
+ padding:12px 16px;
+ border-radius:12px;
+ border:0;
+ color:white;
+ background:linear-gradient(100deg,#128d7e,#287cbb);
+ font-size:14px;
+ font-weight:900;
+ box-shadow:0 8px 23px #255f7e36;
+}
+
+.board {
+ position:fixed;
+ inset:0;
+ display:none;
+ flex-direction:column;
+ background:white;
+ z-index:200;
+}
+
+.board.visible {display:flex}
+
+#drawing {
+ flex:1;
+ min-height:0;
+ width:100%;
+ touch-action:none;
+ cursor:crosshair;
+}
+
+.board-tools {
+ order:2;
+ background:#e6f6f2;
+ border-top:2px solid #c5e4df;
+ padding:8px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:6px;
+}
+
+.board-tools button {
+ background:white;
+ border:1px solid #c4dde2;
+ color:#25586e;
+ border-radius:8px;
+ padding:8px;
+ font-size:12px;
+ font-weight:900;
+}
+
+.board-tools .swatch {
+ width:32px;
+ height:32px;
+ border:3px solid white;
+ border-radius:50%;
+ padding:0;
+}
+
+.board-tools .swatch.active {
+ outline:3px solid #198ea5;
+}
+
+.board-tools input {
+ width:100px;
+ accent-color:var(--green);
+}
+
+body.board-open {overflow:hidden}
+
+@media(max-width:1000px) {
+ .sidebar {transform:translateX(-110%)}
+ .main {margin-left:0}
+ #restore {display:block}
+ .sidebar.mobile-open {transform:translateX(0)}
+ .top {padding-left:70px}
+}
+
+@media(max-width:650px) {
+ .slide {font-size:calc(18px * var(--scale))}
+ .slide h1 {font-size:1.62em}
+ .card,.hero {padding:20px}
+ .top {padding:9px 8px 9px 63px}
+ .top strong {font-size:12px}
+ .top-right {gap:4px}
+ .timer,.clock {font-size:11px;padding:7px}
+ .footer {padding:8px}
+ .footer b {display:none}
+ .footer button {font-size:12px;padding:9px}
+ .plan {grid-template-columns:81px 1fr}
+ .grade-row {
+  grid-template-columns:1fr 72px 92px;
+  gap:5px;
+  font-size:12px;
+ }
+ #openBoard {
+  top:auto;bottom:69px;right:8px;
+  padding:10px;font-size:12px;
+ }
+ .board-tools {padding:5px;gap:3px}
+ .board-tools button {padding:6px;font-size:11px}
+ .board-tools .swatch {width:24px;height:24px}
+ .math {font-size:1.12em}
+ .calc {max-width:calc(100vw - 8px)}
+}
+</style>
+</head>
+
+<body>
+<button id="restore" aria-label="Панельді ашу">☰</button>
+
+<aside class="sidebar" id="sidebar">
+ <button class="side-btn primary" id="hidePanel">
+  ☰ Панельді жасыру
+ </button>
+
+ <h2>📐 GEOMETRY PRO</h2>
+ <small>9-СЫНЫП • §10 • BY AIARU</small>
+ <nav class="nav" id="nav"></nav>
+
+ <div class="side-bottom">
+  <button class="side-btn primary" id="fullscreen">
+   ⛶ Толық экран
+  </button>
+  <button class="side-btn" data-calc-open="simple">
+   🧮 Қарапайым калькулятор
+  </button>
+  <button class="side-btn" data-calc-open="science">
+   🔬 Ғылыми калькулятор
+  </button>
+  <button class="side-btn" id="toggleTimer">
+   ▶ Таймерді бастау
+  </button>
+  <button class="side-btn" id="resetTimer">
+   ↺ Таймерді жаңарту
+  </button>
+  <label>Масштаб: <span id="zoomLabel">100%</span></label>
+  <input id="zoom" type="range" min="25" max="300" step="25" value="100">
+  <div class="author">BY AIARU</div>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="top">
+  <strong>📐 ҚОЗҒАЛЫСТАР • §10</strong>
+  <div class="top-right">
+   <span class="timer" id="timer">45:00</span>
+   <span class="clock" id="clock">--:--:--</span>
+  </div>
+ </header>
+
+ <div class="progress"><div id="progressBar"></div></div>
+ <article id="slide" class="slide"></article>
+
+ <footer class="footer">
+  <span id="pageNumber">01 / 11</span>
+  <b>BY AIARU</b>
+  <div>
+   <button id="back">← Артқа</button>
+   <button class="primary" id="forward">Келесі →</button>
+  </div>
+ </footer>
+</main>
+
+<button id="openBoard">✏️ Интерактивті тақта</button>
+
+<!-- ҚАРАПАЙЫМ КАЛЬКУЛЯТОР -->
+<section id="calc-simple" class="calc">
+ <div class="calc-head">
+  <span>🧮 Қарапайым</span>
+  <button class="calc-close">✕</button>
+ </div>
+ <input class="calc-screen" aria-label="Өрнек" spellcheck="false">
+ <div class="calc-keys"></div>
+</section>
+
+<!-- ҒЫЛЫМИ КАЛЬКУЛЯТОР -->
+<section id="calc-science" class="calc science">
+ <div class="calc-head">
+  <span>🔬 Ғылыми</span>
+  <div>
+   <button class="calc-mode">DEG</button>
+   <button class="calc-close">✕</button>
+  </div>
+ </div>
+ <input class="calc-screen" aria-label="Өрнек" spellcheck="false">
+ <div class="calc-note">Тригонометрия: DEG / RAD</div>
+ <div class="calc-keys"></div>
+</section>
+
+<!-- ИНТЕРАКТИВТІ ТАҚТА -->
+<div id="board" class="board">
+ <canvas id="drawing"></canvas>
+ <div class="board-tools">
+  <button id="pen">✏️ Қалам</button>
+  <button id="eraser">Өшіргіш</button>
+
+  <button class="swatch active" data-color="#19364c"
+   style="background:#19364c"> </button>
+  <button class="swatch" data-color="#e54b59"
+   style="background:#e54b59"> </button>
+  <button class="swatch" data-color="#277bdb"
+   style="background:#277bdb"> </button>
+  <button class="swatch" data-color="#19a078"
+   style="background:#19a078"> </button>
+
+  <input id="penWidth" type="range"
+   min="2" max="36" value="5">
+
+  <button id="undo">↶ Қайтару</button>
+  <button id="clear">🗑 Тазалау</button>
+  <button id="save">💾 PNG</button>
+  <button id="closeBoard">✕ Жабу</button>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const students=[
+ "Айару","Марзия","Б. Камила","Т. Камила",
+ "Інжу","Іңкәр","Таңшолпан","Ясин",
+ "Мұхаммедәмин","Алижан","Азамат",
+ "Мұстафа","Моханнад"
+];
+
+const menu=[
+ ["🏠","Басты бет"],
+ ["📖","Қозғалыс түрлері"],
+ ["📐","98-сурет: дәлелдеу"],
+ ["⭕","99-сурет: шеңберлер"],
+ ["🧮","Шығарылатын есептер"],
+ ["📒","Толық конспект"],
+ ["🧭","Интерактивті зертхана"],
+ ["🎲","Кім жылдам?"],
+ ["🔎","Геометриялық детектив"],
+ ["✅","Интерактивті тест"],
+ ["🏅","Бағалау және үй жұмысы"]
+];
+
+const plan=[
+ ["3 минут","Кіріспе және оқу мақсаты"],
+ ["7 минут","Қозғалыстар туралы теория"],
+ ["5 минут","98-сурет бойынша дәлелдеу"],
+ ["5 минут","99-сурет бойынша салу есебі"],
+ ["4 минут","Есептер шығару"],
+ ["4 минут","Дәптерге конспект"],
+ ["4 минут","Интерактивті зертхана"],
+ ["3 минут","«Кім жылдам?»"],
+ ["3 минут","Геометриялық детектив"],
+ ["5 минут","Тест және бекіту"],
+ ["2 минут","Бағалау және үй жұмысы"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+}[ch]));
+
+function fraction(top,bottom){
+ return `<span class="frac">
+ <span class="num">${top}</span>
+ <span class="den">${bottom}</span>
+ </span>`;
+}
+
+function math(expression){
+ return `<div class="formula-box">
+ <div class="math">${expression}</div>
+ </div>`;
+}
+
+/* 98-СУРЕТ */
+function fig98(){
+ return `
+ <figure class="figure">
+ <svg viewBox="0 0 900 505"
+  role="img" aria-label="98-сурет. Үшбұрыш және шаршылар">
+
+  <rect width="900" height="505" rx="20"
+   fill="#eff9fe"/>
+
+  <polygon points="320,380 450,250 320,120 190,250"
+   fill="#d7ecff" stroke="#367ea8" stroke-width="5"/>
+
+  <polygon points="450,250 580,380 710,250 580,120"
+   fill="#e2f9e7" stroke="#3b9b79" stroke-width="5"/>
+
+  <polygon points="320,380 450,250 580,380"
+   fill="#ffeccd" stroke="#b6814c" stroke-width="5"/>
+
+  <path d="M450 250 L450 380"
+   stroke="#d45462" stroke-width="7"/>
+
+  <path d="M320 250 L580 250"
+   stroke="#246bab" stroke-width="7"/>
+
+  <path d="M460 250 v10 h-10"
+   stroke="#163b5a" stroke-width="3" fill="none"/>
+
+  <g fill="#1c4560" font-size="30"
+   font-family="Arial" font-weight="bold">
+   <text x="291" y="414">A</text>
+   <text x="441" y="229">B</text>
+   <text x="583" y="412">C</text>
+   <text x="442" y="419">M</text>
+   <text x="292" y="234">K</text>
+   <text x="590" y="233">N</text>
+  </g>
+
+  <g fill="#193f58">
+   <circle cx="320" cy="250" r="7"/>
+   <circle cx="580" cy="250" r="7"/>
+   <circle cx="450" cy="380" r="6"/>
+  </g>
+
+  <text x="450" y="55" text-anchor="middle"
+   font-size="31" fill="#22667c" font-weight="bold">
+   98-сурет • Шаршылардың центрлері
+  </text>
+
+  <text x="450" y="468" text-anchor="middle"
+   font-size="25" fill="#b15361">
+   KN ⟂ BM
+  </text>
+ </svg>
+ <figcaption>
+  BM — үшбұрыштың медианасы әрі симметрия осі.
+ </figcaption>
+ </figure>`;
+}
+
+/* 99-СУРЕТ */
+function fig99(){
+ return `
+ <figure class="figure">
+ <svg viewBox="0 0 900 555"
+  role="img" aria-label="99-сурет. Үш шеңбер">
+
+  <rect width="900" height="555" rx="20"
+   fill="#f2f9ff"/>
+
+  <circle cx="315" cy="180" r="96.18"
+   fill="#dcecfb" fill-opacity=".5"
+   stroke="#447ea8" stroke-width="5"/>
+
+  <circle cx="445" cy="350" r="132.85"
+   fill="#fbede0" fill-opacity=".3"
+   stroke="#be855b" stroke-width="5"/>
+
+  <circle cx="485" cy="270" r="96.18"
+   fill="#dff7e9" fill-opacity=".35"
+   stroke="#198e70" stroke-width="5"
+   stroke-dasharray="11 9"/>
+
+  <path d="M195 122 L600 325"
+   stroke="#bc5363" stroke-width="6"/>
+
+  <circle cx="228" cy="139" r="7" fill="#bc5363"/>
+  <circle cx="400" cy="225" r="9" fill="#bc5363"/>
+  <circle cx="572" cy="311" r="7" fill="#bc5363"/>
+
+  <g font-family="Arial" font-weight="bold"
+   font-size="28" fill="#294858">
+   <text x="194" y="129">M</text>
+   <text x="402" y="209">A</text>
+   <text x="580" y="310">N</text>
+   <text x="280" y="170">O₁</text>
+   <text x="421" y="378">O₂</text>
+   <text x="503" y="265">O₃</text>
+   <text x="216" y="65" fill="#447ea8">F₁</text>
+   <text x="540" y="476" fill="#be855b">F₂</text>
+   <text x="570" y="197" fill="#198e70">F₃</text>
+  </g>
+
+  <text x="450" y="535" text-anchor="middle"
+   font-size="29" fill="#bc5363" font-weight="bold">
+   AM = AN
+  </text>
+ </svg>
+
+ <figcaption>
+  F₃ — F₁ шеңберінің A нүктесіне қатысты
+  центрлік симметриядағы бейнесі.
+ </figcaption>
+ </figure>`;
+}
+
+/* 1. БАСТЫ БЕТ */
+function intro(){
+ return `
+ <section class="card hero">
+  <span class="eyebrow">9-СЫНЫП • ГЕОМЕТРИЯ • §10</span>
+  <h1>📐 Қозғалыстарды есеп шығаруда қолдану</h1>
+  <p>
+   Осьтік және центрлік симметрия,
+   параллель көшіру, айналдыру арқылы
+   геометриялық есептердің шешу жолын үйренеміз.
+  </p>
+
+  <div class="chips">
+   <span class="chip">45 минут</span>
+   <span class="chip">13 оқушы</span>
+   <span class="chip">Сызба және дәлелдеу</span>
+   <span class="chip">BY AIARU</span>
+  </div>
+ </section>
+
+ ${fig98()}
+
+ <section class="card blue">
+  <h2>🎯 Оқу мақсаты</h2>
+  <p>
+   Әртүрлі қозғалыстарды қолданып,
+   геометриялық есептер шығара алу
+   және шешімін негіздеу.
+  </p>
+ </section>
+
+ <section class="card">
+  <h2>📋 45 минуттық жоспар</h2>
+  ${plan.map(x=>`
+   <div class="plan">
+    <b>${x[0]}</b><span>${x[1]}</span>
+   </div>
+  `).join("")}
+ </section>
+
+ <button class="action primary" data-go="1">
+  Сабақты бастау →
+ </button>`;
+}
+
+/* 2. ҚОЗҒАЛЫС ТҮРЛЕРІ */
+function theory(){
+ return `
+ <span class="eyebrow">01 • ТЕОРИЯ</span>
+ <h1>📖 Геометриялық қозғалыстар</h1>
+
+ <section class="card">
+  <h2>Қозғалыс дегеніміз не?</h2>
+  <p>
+   <b>Қозғалыс</b> — жазықтықтың нүктелерін
+   бейнелегенде кез келген екі нүктенің
+   арақашықтығы өзгермейтін түрлендіру.
+  </p>
+  ${math("AB = A′B′")}
+  <p>
+   Қозғалыстар кесіндінің ұзындығын,
+   бұрыштың шамасын, фигураның пішіні
+   мен ауданын сақтайды.
+  </p>
+ </section>
+
+ <section class="card green">
+  <h2>🪞 Осьтік симметрия</h2>
+  <p>
+   Фигураның әр нүктесі берілген түзуге
+   қатысты оған симметриялы нүктеге көшеді.
+   Симметрия осі бастапқы және бейне
+   нүктелерді қосатын кесіндіге перпендикуляр
+   болып, оны қақ бөледі.
+  </p>
+  ${math("(x; y) → (x; −y)")}
+  <p>Бұл — Ox осіне қатысты шағылдыру.</p>
+ </section>
+
+ <section class="card blue">
+  <h2>🎯 Центрлік симметрия</h2>
+  <p>
+   O центрі AA′ кесіндісінің ортасы болады.
+   Нүкте O арқылы қарама-қарсы жаққа
+   бірдей қашықтыққа көшеді.
+  </p>
+  ${math("(x; y) → (−x; −y)")}
+ </section>
+
+ <section class="card">
+  <h2>➡️ Параллель көшіру</h2>
+  <p>
+   Фигураның барлық нүктелері бір векторға,
+   бір бағытта және бірдей қашықтыққа көшеді.
+  </p>
+  ${math("(x; y) → (x+a; y+b)")}
+ </section>
+
+ <section class="card">
+  <h2>🔄 Айналдыру</h2>
+  <p>
+   Нүкте берілген центрді айнала
+   белгілі бір бұрышқа бұрылады.
+   Мысалы, координаталар басына қатысты
+   сағат тіліне қарсы 90°-қа айналдыру:
+  </p>
+  ${math("(x; y) → (−y; x)")}
+ </section>`;
+}
+
+/* 3. ОҚУЛЫҚТАҒЫ 98-СУРЕТ */
+function ex98(){
+ return `
+ <span class="eyebrow">02 • ОҚУЛЫҚТАҒЫ 1-ЕСЕП</span>
+ <h1>📐 98-сурет: KN және BM</h1>
+
+ <section class="card">
+  <h2>Есептің шарты</h2>
+
+  <p>
+   Теңбүйірлі ABC үшбұрышының AB және
+   BC бүйір қабырғаларына шаршылар салынған.
+   K және N — осы шаршылардың
+   диагональдарының қиылысу нүктелері.
+   M — AC табанының ортасы.
+  </p>
+
+  <p><b>Дәлелдеу керек: KN ⟂ BM.</b></p>
+
+  ${fig98()}
+
+  <button class="action primary" data-reveal="proof98">
+   👁 Дәлелдеуді көрсету
+  </button>
+
+  <div id="proof98" class="answer" hidden>
+   <h3>✅ Дәлелдеу</h3>
+
+   <p>
+    <b>1.</b> AB = BC болғандықтан
+    ABC — теңбүйірлі үшбұрыш.
+    BM медианасы — оның симметрия осі.
+   </p>
+
+   <p>
+    <b>2.</b> BM осіне қатысты шағылдырғанда
+    AB қабырғасы BC қабырғасына бейнеленеді.
+   </p>
+
+   <p>
+    <b>3.</b> Осы қабырғаларға сыртқа салынған
+    шаршылар да бір-біріне бейнеленеді.
+    Олардың центрлері K және N
+    өзара симметриялы болады.
+   </p>
+
+   <p>
+    <b>4.</b> Симметриялы K және N нүктелерін
+    қосатын KN кесіндісі BM осіне
+    перпендикуляр болады.
+   </p>
+
+   ${math("KN ⟂ BM")}
+
+   <p><b>Дәлелденді.</b></p>
+  </div>
+ </section>`;
+}
+
+/* 4. ОҚУЛЫҚТАҒЫ 99-СУРЕТ */
+function ex99(){
+ return `
+ <span class="eyebrow">03 • ОҚУЛЫҚТАҒЫ 2-ЕСЕП</span>
+ <h1>⭕ 99-сурет: тең хордалар</h1>
+
+ <section class="card">
+  <h2>Салу есебі</h2>
+
+  <p>
+   Тең емес F₁ және F₂ шеңберлерінің
+   ортақ A нүктесі арқылы өтетін,
+   осы екі шеңберден ұзындықтары
+   тең хордалар қиып өтетін түзу жүргізу керек.
+  </p>
+
+  ${fig99()}
+
+  <button class="action primary" data-reveal="proof99">
+   👁 Салу жолын көрсету
+  </button>
+
+  <div id="proof99" class="answer" hidden>
+   <h3>✅ Салу тәсілі</h3>
+
+   <p>
+    <b>1.</b> F₁ шеңберіне A нүктесіне
+    қатысты центрлік симметриялы
+    F₃ шеңберін саламыз.
+   </p>
+
+   <p>
+    <b>2.</b> F₃ және F₂ шеңберлерінің
+    A-дан басқа ортақ нүктесін N деп аламыз.
+   </p>
+
+   <p>
+    <b>3.</b> AN түзуін жүргіземіз.
+    Ол F₁ шеңберін тағы бір M нүктесінде қияды.
+   </p>
+
+   <p>
+    <b>4.</b> Центрлік симметрия бойынша
+    M нүктесі N нүктесіне сәйкес келеді.
+   </p>
+
+   ${math("AM = AN")}
+
+   <p>
+    Сөйтіп, AN түзуі екі шеңберден ұзындықтары
+    тең AM және AN хордаларын қияды.
+   </p>
+
+   <div class="note">
+    Бұл — оқулықтағы салу тәсілінің сызбалық
+    үлгісі. Шеңберлердің өзге қиылысу нүктесінің
+    бар болуы олардың орналасуына байланысты.
+   </div>
+  </div>
+ </section>`;
+}
+
+/* 5. ЕСЕПТЕР */
+const problems=[
+ [
+  "Осьтік симметрия",
+  "P(3; 4) нүктесін Ox осіне қатысты бейнеле.",
+  "P′(3; −4).",
+  "(x; y) → (x; −y)"
+ ],
+ [
+  "Центрлік симметрия",
+  "Q(−2; 5) нүктесін O центріне қатысты бейнеле.",
+  "Q′(2; −5).",
+  "(x; y) → (−x; −y)"
+ ],
+ [
+  "Параллель көшіру",
+  "A(1; −3) нүктесін (4; 2) векторына көшір.",
+  "A′(5; −1).",
+  "A′ = (1+4; −3+2) = (5; −1)"
+ ],
+ [
+  "90° айналдыру",
+  "B(2; 3) нүктесін сағат тіліне қарсы 90°-қа айналдыр.",
+  "B′(−3; 2).",
+  "(x; y) → (−y; x)"
+ ],
+ [
+  "Кесіндінің бейнесі",
+  "AB = 7 см. Қозғалыстан кейін A′B′ қанша болады?",
+  "7 см.",
+  "A′B′ = AB = 7 см"
+ ],
+ [
+  "Симметрия осі",
+  "K мен N оське симметриялы. KN = 12 см. Осьтен K-ға дейінгі қашықтықты тап.",
+  "6 см.",
+  `d = ${fraction("12","2")} = 6 см`
+ ]
+];
+
+function calculations(){
+ return `
+ <span class="eyebrow">04 • ЕСЕП ШЫҒАРУ</span>
+ <h1>🧮 Есептер</h1>
+
+ <p>
+  Алдымен есепті дәптерге шығар.
+  Шешімі батырманы басқанда ғана ашылады.
+ </p>
+
+ <section class="card">
+  ${problems.map((p,i)=>`
+   <div class="problem">
+    <h2>${i+1}-есеп. ${p[0]}</h2>
+    <p><b>Берілгені:</b> ${p[1]}</p>
+
+    <button class="action primary" data-reveal="problem${i}">
+     👁 Шешуін көрсету
+    </button>
+
+    <div class="answer" id="problem${i}" hidden>
+     <h3>✍️ Шешуі</h3>
+     ${math(p[3])}
+     <p><b>Жауабы:</b> ${p[2]}</p>
+    </div>
+   </div>
+  `).join("")}
+ </section>`;
+}
+
+/* 6. КОНСПЕКТ */
+const notes=[
+ ["Қозғалыс","Арақашықтықтарды сақтайтын геометриялық түрлендіру."],
+ ["Бейне","Түрлендіру нәтижесінде алынған нүкте немесе фигура."],
+ ["Осьтік симметрия","Берілген түзуге қатысты айнадағыдай бейнелеу."],
+ ["Симметрия осі","Симметриялы нүктелерді қосатын кесіндінің орта перпендикуляры."],
+ ["Центрлік симметрия","Берілген O нүктесі AA′ кесіндісінің ортасы болатын түрлендіру."],
+ ["Параллель көшіру","Барлық нүктені бірдей векторға көшіру."],
+ ["Айналдыру","Фигураны берілген центр айналасында белгілі бір бұрышқа бұру."],
+ ["Қозғалыс қасиеті","Кесінді ұзындығы мен бұрыш шамасы өзгермейді."],
+ ["Теңбүйірлі үшбұрыш","Екі қабырғасының ұзындығы тең үшбұрыш."],
+ ["Медиана","Төбені қарсы қабырғаның ортасымен қосатын кесінді."],
+ ["Теңбүйірлі үшбұрыштың симметриясы","Табанға жүргізілген медиана симметрия осі болады."],
+ ["Шаршының центрі","Оның диагональдарының қиылысу нүктесі."],
+ ["Перпендикуляр түзулер","90° бұрыш жасап қиылысатын түзулер."],
+ ["Шеңбер хордасы","Шеңбердің екі нүктесін қосатын кесінді."],
+ ["98-сурет қорытындысы","BM симметрия осі. K мен N симметриялы, сондықтан KN ⟂ BM."],
+ ["99-сурет қорытындысы","A центріне қатысты симметрия арқылы AM = AN болатын хордаларды табуға болады."],
+ ["Ox осіне қатысты симметрия","(x; y) → (x; −y)."],
+ ["Координаталар басына қатысты симметрия","(x; y) → (−x; −y)."],
+ ["Көшіру формуласы","(x; y) → (x+a; y+b)."],
+ ["90° айналдыру","(x; y) → (−y; x), сағат тіліне қарсы."]
+];
+
+function notebook(){
+ return `
+ <span class="eyebrow">05 • ДӘПТЕРГЕ КОНСПЕКТ</span>
+ <h1>📒 Толық конспект</h1>
+
+ <section class="card hero">
+  <h2>§10. Қозғалыстарды есеп шығаруда қолдану</h2>
+  <p>20 анықтама мен ереже.</p>
+  <button class="action primary" id="copyNotes">
+   📋 Конспектті көшіру
+  </button>
+ </section>
+
+ <section class="card notebook">
+  <h2>Қозғалыстардың ережелері</h2>
+
+  ${notes.map((x,i)=>`
+   <div class="note-item">
+    <span class="note-num">${i+1}</span>
+    <div>
+     <h3>${esc(x[0])}</h3>
+     <p>${esc(x[1])}</p>
+    </div>
+   </div>
+  `).join("")}
+ </section>
+
+ <section class="card green">
+  <h2>📌 Негізгі қорытынды</h2>
+  <p>
+   Геометриялық қозғалыстар фигуралардың
+   ұзындықтарын, бұрыштары мен пішінін сақтайды.
+   Осьтік және центрлік симметрия есептерді
+   ықшам әрі дәл шешуге көмектеседі.
+   98-суретте осьтік симметрия, ал
+   99-суретте центрлік симметрия қолданылады.
+  </p>
+
+  ${math("A′B′ = AB &nbsp; • &nbsp; KN ⟂ BM")}
+ </section>`;
+}
+
+/* 7. ИНТЕРАКТИВТІ ЗЕРТХАНА */
+let labMode="axisX";
+let labX=3;
+let labY=2;
+
+function mapped(){
+ switch(labMode){
+  case "axisX":return [labX,-labY];
+  case "axisY":return [-labX,labY];
+  case "center":return [-labX,-labY];
+  case "shift":return [labX+2,labY-1];
+  case "rotate":return [-labY,labX];
+ }
+ return [labX,labY];
+}
+
+function labGraph(){
+ const [x2,y2]=mapped();
+ const ox=400,oy=235,s=38;
+ const cv=(x,y)=>[ox+x*s,oy-y*s];
+
+ const p=cv(labX,labY);
+ const q=cv(x2,y2);
+
+ let lines="";
+
+ for(let i=-7;i<=7;i++){
+  lines+=`
+   <line x1="${ox+i*s}" y1="15"
+    x2="${ox+i*s}" y2="455"
+    stroke="#d5e6f0"/>
+
+   <line x1="110" y1="${oy+i*s}"
+    x2="690" y2="${oy+i*s}"
+    stroke="#d5e6f0"/>
+  `;
+ }
+
+ return `
+ <svg viewBox="0 0 800 480"
+  role="img" aria-label="Координаталық жазықтық">
+
+  <rect width="800" height="480" rx="16"
+   fill="#f6fbff"/>
+
+  ${lines}
+
+  <path d="M100 ${oy} H700 M${ox} 10 V465"
+   stroke="#47768f" stroke-width="3"/>
+
+  <text x="705" y="${oy+23}"
+   font-size="24" fill="#385a70">x</text>
+
+  <text x="${ox+13}" y="27"
+   font-size="24" fill="#385a70">y</text>
+
+  <line x1="${p[0]}" y1="${p[1]}"
+   x2="${q[0]}" y2="${q[1]}"
+   stroke="#7594a6" stroke-width="4"
+   stroke-dasharray="11 8"/>
+
+  <circle cx="${p[0]}" cy="${p[1]}"
+   r="11" fill="#d94a5b"/>
+
+  <circle cx="${q[0]}" cy="${q[1]}"
+   r="11" fill="#148f7a"
+   stroke="white" stroke-width="3"/>
+
+  <text x="${p[0]+12}" y="${p[1]-13}"
+   font-size="26" font-weight="bold"
+   fill="#bb4050">P</text>
+
+  <text x="${q[0]+12}" y="${q[1]+30}"
+   font-size="26" font-weight="bold"
+   fill="#14836f">P′</text>
+ </svg>`;
+}
+
+function lab(){
+ return `
+ <span class="eyebrow">06 • ИНТЕРАКТИВТІ ЗЕРТХАНА</span>
+ <h1>🧭 Нүктенің қозғалысын зертте</h1>
+
+ <section class="card">
+  <h2>Түрлендіру түрін таңда</h2>
+
+  <select id="labMode" class="action" style="width:100%">
+   <option value="axisX" ${labMode==="axisX"?"selected":""}>
+    Ox осіне қатысты симметрия
+   </option>
+   <option value="axisY" ${labMode==="axisY"?"selected":""}>
+    Oy осіне қатысты симметрия
+   </option>
+   <option value="center" ${labMode==="center"?"selected":""}>
+    Центрлік симметрия (O)
+   </option>
+   <option value="shift" ${labMode==="shift"?"selected":""}>
+    Параллель көшіру (+2; −1)
+   </option>
+   <option value="rotate" ${labMode==="rotate"?"selected":""}>
+    90°-қа сағат тіліне қарсы айналдыру
+   </option>
+  </select>
+
+  <p><b>x:</b> <span id="labXValue">${labX}</span></p>
+  <input id="labX" type="range" min="-4" max="4"
+   step="1" value="${labX}" style="width:100%">
+
+  <p><b>y:</b> <span id="labYValue">${labY}</span></p>
+  <input id="labY" type="range" min="-4" max="4"
+   step="1" value="${labY}" style="width:100%">
+
+  <figure class="figure" id="labFigure">
+   ${labGraph()}
+  </figure>
+
+  <div class="answer" id="labResult">
+   Бастапқы: P(${labX}; ${labY}).
+   Бейнесі: P′(${mapped().join("; ")}).
+  </div>
+
+  <button class="action" id="resetLab">
+   ↺ Бастапқы мәндер
+  </button>
+ </section>`;
+}
+
+/* 8. КІМ ЖЫЛДАМ? */
+const quickQuestions=[
+ ["Қозғалыс нені сақтайды?","Кез келген екі нүктенің арақашықтығын."],
+ ["Осьтік симметрия деген не?","Берілген оське қатысты бейнелеу."],
+ ["Центрлік симметрияда O нүктесі қандай болады?","AA′ кесіндісінің ортасы."],
+ ["Параллель көшіруде барлық нүктелер қалай жылжиды?","Бірдей векторға."],
+ ["Айналдыру кезінде не сақталады?","Арақашықтық пен бұрыш шамасы."],
+ ["Медиана деген не?","Төбені қарсы қабырғаның ортасымен қосатын кесінді."],
+ ["Теңбүйірлі үшбұрыштың симметрия осі қайсы?","Табанға жүргізілген медиана."],
+ ["Шаршының центрі қалай анықталады?","Диагональдарының қиылысуы арқылы."],
+ ["Перпендикуляр түзулердің бұрышы неше градус?","90°."],
+ ["Хорда деген не?","Шеңбердің екі нүктесін қосатын кесінді."],
+ ["98-суретте қандай симметрия қолданылады?","Осьтік симметрия."],
+ ["99-суретте қандай симметрия қолданылады?","Центрлік симметрия."],
+ ["KN мен BM түзулері қалай орналасады?","Перпендикуляр орналасады."]
+];
+
+/* 9. ГЕОМЕТРИЯЛЫҚ ДЕТЕКТИВ */
+const detective=[
+ ["Ox осіне қатысты (2; 3) нүктесінің бейнесін тап.","(2; −3)."],
+ ["Oy осіне қатысты (−4; 1) нүктесінің бейнесін тап.","(4; 1)."],
+ ["O центріне қатысты (3; −2) нүктесінің бейнесін тап.","(−3; 2)."],
+ ["(1; 2) нүктесін (+2; −1) векторымен көшір.","(3; 1)."],
+ ["(−2; 4) нүктесін 90°-қа айналдыр.","(−4; −2), сағат тіліне қарсы."],
+ ["AB=8 см. Қозғалыстан кейін A′B′ неге тең?","8 см."],
+ ["Симметриялы нүктелер арасы 14 см. Оське дейінгі қашықтықты тап.","7 см."],
+ ["Екі нүкте O центріне симметриялы болса, O қандай нүкте?","Оларды қосатын кесіндінің ортасы."],
+ ["Теңбүйірлі үшбұрыштағы табан медианасының бір қасиетін айт.","Симметрия осі және биіктік болады."],
+ ["Шаршы центрі қандай кесінділердің қиылысында?","Диагональдардың қиылысында."],
+ ["Бұрыш 35°. Қозғалыстан кейін оның шамасы қандай?","35°."],
+ ["99-суретте тең хордалар қалай алынады?","A центріне қатысты F₁ бейнесі арқылы, AM = AN."],
+ ["98-суреттегі негізгі дәлелдеуді тұжырымда.","K мен N нүктелері BM-ге симметриялы, сондықтан KN ⟂ BM."]
+];
+
+function shuffle(){
+ const a=students.map((_,i)=>i);
+
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+const rounds={
+ quick:{order:[],pos:-1,shown:false},
+ det:{order:[],pos:-1,shown:false}
+};
+
+function roundPage(kind){
+ const s=rounds[kind];
+ const idx=s.pos>=0?s.order[s.pos]:null;
+ const questions=kind==="quick"?quickQuestions:detective;
+
+ return `
+ <span class="eyebrow">
+  ${kind==="quick"?"07 • КІМ ЖЫЛДАМ?":
+   "08 • ГЕОМЕТРИЯЛЫҚ ДЕТЕКТИВ"}
+ </span>
+
+ <h1>${kind==="quick"?
+  "🎲 Кім жылдам?":"🔎 Геометриялық детектив"}</h1>
+
+ <section class="card">
+  <p>
+   13 оқушы кездейсоқ таңдалады.
+   Барлығы шықпайынша бір оқушы қайталанбайды.
+  </p>
+
+  ${idx===null?`
+   <h2>Оқушы таңдауға дайын</h2>
+  `:`
+   <span class="eyebrow">${s.pos+1} / 13</span>
+   <div class="student">${esc(students[idx])}</div>
+   <h2>${esc(questions[idx][0])}</h2>
+
+   ${s.shown?`
+    <div class="answer">
+     <h3>✅ Жауабы</h3>
+     ${esc(questions[idx][1])}
+    </div>
+   `:""}
+  `}
+
+  <div class="actions">
+   <button class="action primary"
+    data-round-next="${kind}"
+    ${s.pos===12?"disabled":""}>
+    🎲 ${idx===null?"Оқушы таңдау":"Келесі оқушы"}
+   </button>
+
+   <button class="action" data-round-answer="${kind}"
+    ${idx===null?"disabled":""}>
+    ${s.shown?"🙈 Жауапты жасыру":
+     "👁 Жауапты көрсету"}
+   </button>
+
+   <button class="action" data-round-prev="${kind}"
+    ${s.pos<=0?"disabled":""}>← Алдыңғы</button>
+
+   <button class="action" data-round-reset="${kind}">
+    ↺ Қайта араластыру
+   </button>
+  </div>
+
+  ${s.pos===12?`
+   <div class="note">Барлық 13 оқушы таңдалды!</div>
+  `:""}
+ </section>
+
+ <section class="card">
+  <h2>👥 Оқушылар</h2>
+  <div class="tags">
+   ${students.map((n,i)=>`
+    <span class="tag ${
+     s.order.slice(0,s.pos+1).includes(i)?"done":""
+    }">${esc(n)}</span>
+   `).join("")}
+  </div>
+ </section>`;
+}
+
+/* 10. ТЕСТ */
+const tests=[
+ ["Қозғалыста не сақталады?",[
+  "Арақашықтық","Тек түсі","Тек орны","Бағыты ғана"
+ ],0],
+
+ ["Ox осіне қатысты P(3;2) бейнесі?",[
+  "(−3;2)","(3;−2)","(−3;−2)","(2;3)"
+ ],1],
+
+ ["Центрлік симметрияның центрі неде?",[
+  "Тек түзу үстінде",
+  "Бірінші нүктеде",
+  "Нүктелерді қосатын кесіндінің ортасында",
+  "Шеңбер сыртында"
+ ],2],
+
+ ["(1;2) нүктесін (2;−1) векторына көшір.",[
+  "(−1;3)","(2;−1)","(1;1)","(3;1)"
+ ],3],
+
+ ["90°-қа сағат тіліне қарсы айналдыру формуласы?",[
+  "(−y;x)","(y;−x)","(−x;y)","(x;−y)"
+ ],0],
+
+ ["Теңбүйірлі үшбұрыш табанына медиана не болады?",[
+  "Кез келген түзу","Симметрия осі",
+  "Параллель қабырға","Диагональ"
+ ],1],
+
+ ["Шаршының центрі қайда?",[
+  "Қабырғаның ұшында","Шыңында",
+  "Диагональдарының қиылысында","Кез келген нүктеде"
+ ],2],
+
+ ["98-суретте дәлелденетін қатынас?",[
+  "KN ∥ BM","KN = BM","KN ∦ BM","KN ⟂ BM"
+ ],3],
+
+ ["99-суретте қолданылған түрлендіру?",[
+  "Центрлік симметрия","Созу","Гомотетия","Тек көшіру"
+ ],0],
+
+ ["AB=6 см болса, қозғалыстан кейін A′B′?",[
+  "3 см","6 см","9 см","12 см"
+ ],1]
+];
+
+let chosen=Array(10).fill(null);
+let checked=false;
+
+function quiz(){
+ const score=chosen.filter((v,i)=>v===tests[i][2]).length;
+
+ return `
+ <span class="eyebrow">09 • ТЕСТ</span>
+ <h1>✅ Білімді тексеру</h1>
+ <p>
+  10 сұрақ. Жауаптарыңды таңдағаннан кейін
+  ғана дұрыс нұсқалар көрінеді.
+ </p>
+
+ ${tests.map((q,i)=>`
+  <section class="card">
+   <h3>${i+1}. ${esc(q[0])}</h3>
+
+   ${q[1].map((a,j)=>`
+    <button class="option ${
+     checked?
+      (j===q[2]?"correct":
+       chosen[i]===j?"wrong":""):
+      chosen[i]===j?"selected":""
+    }" data-test-q="${i}" data-test-a="${j}"
+    ${checked?"disabled":""}>
+     ${"АБВГ"[j]}. ${esc(a)}
+    </button>
+   `).join("")}
+
+   ${checked?`
+    <div class="answer">
+     <b>Дұрыс жауап:</b> ${esc(q[1][q[2]])}
+    </div>
+   `:""}
+  </section>
+ `).join("")}
+
+ <section class="card">
+  <div class="actions">
+   <button class="action primary" id="checkQuiz"
+    ${checked?"disabled":""}>✅ Тестті тексеру</button>
+   <button class="action" id="resetQuiz">
+    ↺ Қайта бастау
+   </button>
+  </div>
+
+  ${checked?`
+   <div class="answer">
+    <h2>Нәтиже: ${score}/10</h2>
+    <p>${score*10}% дұрыс жауап</p>
+   </div>
+  `:""}
+ </section>`;
+}
+
+/* 11. БАҒАЛАУ ЖӘНЕ ҮЙ ЖҰМЫСЫ */
+let grades={};
+
+try{
+ grades=JSON.parse(
+  localStorage.getItem("geometry10_aiaru_grades")||"{}"
+ );
+}catch{
+ grades={};
+}
+
+function gradeName(v){
+ if(v===undefined||v==="")return "Бағаланбаған";
+ return v>=90?"Өте жақсы":
+        v>=75?"Жақсы":"Қанағаттанарлық";
+}
+
+function finalPage(){
+ return `
+ <span class="eyebrow">10 • ҚОРЫТЫНДЫ</span>
+ <h1>🏅 Бағалау және үй жұмысы</h1>
+
+ <section class="card">
+  <h2>13 оқушының бағалары</h2>
+
+  ${students.map((n,i)=>`
+   <div class="grade-row">
+    <b>${esc(n)}</b>
+    <input data-grade="${i}" type="number"
+     min="55" max="100" step="1"
+     placeholder="55–100" value="${grades[i]??""}">
+    <span>${gradeName(grades[i])}</span>
+   </div>
+  `).join("")}
+
+  <div class="actions">
+   <button class="action primary" id="exportGrades">
+    ⬇ Бағаларды CSV сақтау
+   </button>
+  </div>
+ </section>
+
+ <section class="card blue">
+  <h2>📝 Үй тапсырмасы</h2>
+
+  <p>
+   <b>1.</b> §10 бойынша қозғалыстың
+   төрт түріне анықтама жаз.
+  </p>
+
+  <p>
+   <b>2.</b> Осьтік және центрлік симметрияны
+   салыстырып, екі сызба сал.
+  </p>
+
+  <p>
+   <b>3.</b> P(4; −3) нүктесін Ox осіне
+   қатысты бейнелеп, жауабын көрсет.
+  </p>
+
+  <p>
+   <b>4.</b> 98-суретке қарап,
+   KN ⟂ BM дәлелдеуін дәптерге қысқаша жаз.
+  </p>
+
+  <p>
+   <b>5.</b> 99-сурет бойынша
+   AM = AN теңдігін түсіндіріп жаз.
+  </p>
+ </section>
+
+ <section class="card hero" style="text-align:center">
+  <h1>📐 Назарларыңызға рақмет!</h1>
+  <h2>BY AIARU</h2>
+ </section>`;
+}
+
+/* БЕТТЕРДІ БАСҚАРУ */
+const pages=[
+ intro,
+ theory,
+ ex98,
+ ex99,
+ calculations,
+ notebook,
+ lab,
+ ()=>roundPage("quick"),
+ ()=>roundPage("det"),
+ quiz,
+ finalPage
+];
+
+let page=0;
+
+$("nav").innerHTML=menu.map(([icon,title],i)=>`
+ <button data-go="${i}">${icon} ${title}</button>
+`).join("");
+
+function render(){
+ $("slide").innerHTML=pages[page]();
+
+ document.querySelectorAll("#nav button")
+  .forEach((b,i)=>b.classList.toggle("active",i===page));
+
+ $("pageNumber").textContent=
+  String(page+1).padStart(2,"0")+" / "+pages.length;
+
+ $("progressBar").style.width=
+  ((page+1)/pages.length*100)+"%";
+
+ $("back").disabled=page===0;
+ $("forward").disabled=page===pages.length-1;
+}
+
+function go(i){
+ if(i<0||i>=pages.length)return;
+
+ page=i;
+ render();
+
+ window.scrollTo(0,0);
+ document.documentElement.scrollTop=0;
+ document.body.scrollTop=0;
+ $("sidebar").classList.remove("mobile-open");
+}
+
+$("back").onclick=()=>go(page-1);
+$("forward").onclick=()=>go(page+1);
+
+/* ЖАЛПЫ БАТЫРМАЛАР */
+document.addEventListener("click",e=>{
+ const goButton=e.target.closest("[data-go]");
+
+ if(goButton){
+  go(Number(goButton.dataset.go));
+  return;
+ }
+
+ const rev=e.target.closest("[data-reveal]");
+
+ if(rev){
+  const a=$(rev.dataset.reveal);
+  if(a){
+   a.hidden=!a.hidden;
+   rev.textContent=a.hidden?
+    "👁 Шешуін көрсету":"🙈 Шешуін жасыру";
+  }
+  return;
+ }
+
+ const calc=e.target.closest("[data-calc-open]");
+
+ if(calc){
+  openCalc(calc.dataset.calcOpen);
+  return;
+ }
+
+ const next=e.target.closest("[data-round-next]");
+
+ if(next){
+  const s=rounds[next.dataset.roundNext];
+
+  if(!s.order.length)s.order=shuffle();
+  if(s.pos<12)s.pos++;
+
+  s.shown=false;
+  render();
+  return;
+ }
+
+ const prev=e.target.closest("[data-round-prev]");
+
+ if(prev){
+  const s=rounds[prev.dataset.roundPrev];
+  if(s.pos>0)s.pos--;
+  s.shown=false;
+  render();
+  return;
+ }
+
+ const show=e.target.closest("[data-round-answer]");
+
+ if(show){
+  const s=rounds[show.dataset.roundAnswer];
+  s.shown=!s.shown;
+  render();
+  return;
+ }
+
+ const reset=e.target.closest("[data-round-reset]");
+
+ if(reset){
+  if(confirm("Оқушыларды қайта араластырамыз ба?")){
+   const s=rounds[reset.dataset.roundReset];
+   s.order=[];
+   s.pos=-1;
+   s.shown=false;
+   render();
+  }
+  return;
+ }
+
+ const option=e.target.closest("[data-test-q]");
+
+ if(option&&!checked){
+  chosen[Number(option.dataset.testQ)]=
+   Number(option.dataset.testA);
+  render();
+ }
+});
+
+/* ІШКІ БАТЫРМАЛАР */
+$("slide").addEventListener("click",e=>{
+ const id=e.target.id;
+
+ if(id==="copyNotes"){
+  const txt="§10. Қозғалыстарды есеп шығаруда қолдану\n"+
+   notes.map((x,i)=>
+    `${i+1}. ${x[0]} — ${x[1]}`
+   ).join("\n");
+
+  const area=document.createElement("textarea");
+  area.value=txt;
+  document.body.appendChild(area);
+  area.select();
+
+  const ok=document.execCommand("copy");
+  area.remove();
+
+  alert(ok?"Конспект көшірілді!":"Көшіру орындалмады.");
+ }
+
+ if(id==="resetLab"){
+  labMode="axisX";
+  labX=3;
+  labY=2;
+  render();
+ }
+
+ if(id==="checkQuiz"){
+  if(chosen.some(x=>x===null)){
+   alert("Алдымен 10 сұрақтың барлығына жауап бер.");
+   return;
+  }
+  checked=true;
+  render();
+ }
+
+ if(id==="resetQuiz"){
+  chosen=Array(10).fill(null);
+  checked=false;
+  render();
+ }
+
+ if(id==="exportGrades")exportGrades();
+});
+
+/* ЗЕРТХАНА БАСҚАРУЫ */
+$("slide").addEventListener("input",e=>{
+ if(e.target.id==="labX"){
+  labX=Number(e.target.value);
+  updateLab();
+ }
+
+ if(e.target.id==="labY"){
+  labY=Number(e.target.value);
+  updateLab();
+ }
+});
+
+$("slide").addEventListener("change",e=>{
+ if(e.target.id==="labMode"){
+  labMode=e.target.value;
+  updateLab();
+ }
+
+ const input=e.target.closest("[data-grade]");
+ if(!input)return;
+
+ const i=Number(input.dataset.grade);
+
+ if(input.value===""){
+  delete grades[i];
+ }else{
+  const n=Number(input.value);
+
+  if(!Number.isInteger(n)||n<55||n>100){
+   alert("55 пен 100 аралығындағы бүтін балл енгіз.");
+   input.value=grades[i]??"";
+   return;
+  }
+  grades[i]=n;
+ }
+
+ try{
+  localStorage.setItem(
+   "geometry10_aiaru_grades",
+   JSON.stringify(grades)
+  );
+ }catch{}
+
+ input.parentElement.querySelector("span")
+  .textContent=gradeName(grades[i]);
+});
+
+function updateLab(){
+ if(!$("labFigure"))return;
+
+ $("labXValue").textContent=labX;
+ $("labYValue").textContent=labY;
+
+ $("labFigure").innerHTML=labGraph();
+
+ const p=mapped();
+
+ $("labResult").textContent=
+  `Бастапқы: P(${labX}; ${labY}) → `+
+  `Бейне: P′(${p[0]}; ${p[1]})`;
+}
+
+/* БАҒАЛАРДЫ САҚТАУ */
+function exportGrades(){
+ const rows=[
+  ["Оқушы","Балл"],
+  ...students.map((n,i)=>[n,grades[i]??""])
+ ];
+
+ const csv="\uFEFF"+rows.map(row=>
+  row.map(v=>'"'+String(v).replace(/"/g,'""')+'"')
+   .join(";")
+ ).join("\r\n");
+
+ const url=URL.createObjectURL(
+  new Blob([csv],{type:"text/csv;charset=utf-8"})
+ );
+
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="GEOMETRY-10-AIARU-bagalar.csv";
+ a.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* ПАНЕЛЬ */
+$("hidePanel").onclick=()=>{
+ document.body.classList.add("panel-hidden");
+ $("sidebar").classList.remove("mobile-open");
+};
+
+$("restore").onclick=()=>{
+ document.body.classList.remove("panel-hidden");
+
+ if(innerWidth<=1000){
+  $("sidebar").classList.toggle("mobile-open");
+ }
+};
+
+/* ТОЛЫҚ ЭКРАН */
+$("fullscreen").onclick=async()=>{
+ try{
+  if(document.fullscreenElement){
+   await document.exitFullscreen();
+  }else{
+   await document.documentElement.requestFullscreen();
+  }
+ }catch{
+  alert("Толық экран үшін F11 пернесін қолдан.");
+ }
+};
+
+document.addEventListener("fullscreenchange",()=>{
+ $("fullscreen").textContent=document.fullscreenElement?
+  "⛶ Толық экраннан шығу":"⛶ Толық экран";
+});
+
+/* МАСШТАБ */
+$("zoom").oninput=e=>{
+ const v=Number(e.target.value);
+
+ document.documentElement.style.setProperty(
+  "--scale",v/100
+ );
+
+ $("zoomLabel").textContent=v+"%";
+};
+
+/* 45 МИНУТ ЖӘНЕ АЛМАТЫ УАҚЫТЫ */
+let remaining=2700;
+let running=false;
+let endAt=0;
+
+function tick(){
+ const sec=running?
+  Math.max(0,Math.ceil((endAt-Date.now())/1000)):
+  remaining;
+
+ if(running&&sec===0){
+  running=false;
+  remaining=0;
+  alert("45 минут аяқталды!");
+ }
+
+ $("timer").textContent=
+  String(Math.floor(sec/60)).padStart(2,"0")+":"+
+  String(sec%60).padStart(2,"0");
+
+ $("toggleTimer").textContent=running?
+  "⏸ Таймерді тоқтату":"▶ Таймерді бастау";
+
+ $("clock").textContent=
+  new Intl.DateTimeFormat("kk-KZ",{
+   timeZone:"Asia/Almaty",
+   hour:"2-digit",
+   minute:"2-digit",
+   second:"2-digit",
+   hourCycle:"h23"
+  }).format(new Date());
+}
+
+$("toggleTimer").onclick=()=>{
+ if(running){
+  remaining=Math.max(
+   0,Math.ceil((endAt-Date.now())/1000)
+  );
+  running=false;
+ }else if(remaining>0){
+  endAt=Date.now()+remaining*1000;
+  running=true;
+ }
+ tick();
+};
+
+$("resetTimer").onclick=()=>{
+ if(confirm("Таймерді 45:00-ге қайтарамыз ба?")){
+  remaining=2700;
+  running=false;
+  tick();
+ }
+};
+
+setInterval(tick,1000);
+
+/* КАЛЬКУЛЯТОРЛАР */
+const mode={
+ simple:"DEG",
+ science:"DEG"
+};
+
+let topZ=110;
+
+function setupCalc(kind){
+ const c=$("calc-"+kind);
+ const input=c.querySelector(".calc-screen");
+
+ const keys=kind==="science"?[
+  "C","⌫","(",")","÷",
+  "sin","cos","tan","√","log",
+  "7","8","9","×","x²",
+  "4","5","6","−","π",
+  "1","2","3","+","ln",
+  "0",".","e","^","="
+ ]:[
+  "C","⌫","(",")",
+  "7","8","9","÷",
+  "4","5","6","×",
+  "1","2","3","−",
+  "0",".","+","="
+ ];
+
+ c.querySelector(".calc-keys").innerHTML=
+  keys.map(k=>`
+   <button type="button"
+    class="calc-key ${
+     k==="="?"equal":
+     ["+","−","×","÷"].includes(k)?"operator":""
+    }"
+    data-key="${k}">${k}</button>
+  `).join("");
+
+ c.querySelector(".calc-keys").onclick=e=>{
+  const btn=e.target.closest("[data-key]");
+  if(!btn)return;
+
+  const key=btn.dataset.key;
+
+  try{
+   if(key==="C"){
+    input.value="";
+   }else if(key==="⌫"){
+    input.value=input.value.slice(0,-1);
+   }else if(key==="="){
+    input.value=formatCalc(
+     evaluate(input.value,mode[kind])
+    );
+   }else if(key==="x²"){
+    input.value+="^2";
+   }else if(key==="√"){
+    input.value+="sqrt(";
+   }else if(["sin","cos","tan","log","ln"].includes(key)){
+    input.value+=key+"(";
+   }else{
+    input.value+=key;
+   }
+  }catch{
+   input.value="Қате";
+  }
+ };
+
+ input.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+   e.preventDefault();
+   try{
+    input.value=formatCalc(
+     evaluate(input.value,mode[kind])
+    );
+   }catch{
+    input.value="Қате";
+   }
+  }
+ });
+
+ c.querySelector(".calc-close").onclick=
+  ()=>c.classList.remove("visible");
+
+ const switcher=c.querySelector(".calc-mode");
+
+ if(switcher){
+  switcher.onclick=()=>{
+   mode[kind]=mode[kind]==="DEG"?"RAD":"DEG";
+   switcher.textContent=mode[kind];
+  };
+ }
+
+ enableDrag(c);
+}
+
+function formatCalc(v){
+ if(!Number.isFinite(v))throw Error("Қате");
+
+ if(v===0)return "0";
+
+ return Math.abs(v)<.000001||Math.abs(v)>=1e9?
+  v.toExponential(6):
+  String(Number(v.toPrecision(11)));
+}
+
+/* ҚАУІПСІЗ МАТЕМАТИКАЛЫҚ ЕСЕПТЕГІШ */
+function evaluate(expression,angleMode){
+ const s=expression
+  .replace(/\s/g,"")
+  .replace(/×/g,"*")
+  .replace(/÷/g,"/")
+  .replace(/−/g,"-")
+  .replace(/π/g,"pi");
+
+ let i=0;
+
+ function eat(t){
+  if(s.slice(i,i+t.length)===t){
+   i+=t.length;
+   return true;
+  }
+  return false;
+ }
+
+ function expr(){
+  let v=term();
+
+  for(;;){
+   if(eat("+"))v+=term();
+   else if(eat("-"))v-=term();
+   else break;
+  }
+  return v;
+ }
+
+ function term(){
+  let v=unary();
+
+  for(;;){
+   if(eat("*"))v*=unary();
+   else if(eat("/"))v/=unary();
+   else break;
+  }
+  return v;
+ }
+
+ function unary(){
+  if(eat("+"))return unary();
+  if(eat("-"))return -unary();
+  return power();
+ }
+
+ function power(){
+  let v=primary();
+  if(eat("^"))v=Math.pow(v,unary());
+  return v;
+ }
+
+ function primary(){
+  if(eat("(")){
+   const v=expr();
+   if(!eat(")"))throw Error("Жақша");
+   return v;
+  }
+
+  const n=s.slice(i).match(
+   /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i
+  );
+
+  if(n){
+   i+=n[0].length;
+   return Number(n[0]);
+  }
+
+  const w=s.slice(i).match(/^[a-zA-Z]+/);
+
+  if(w){
+   i+=w[0].length;
+
+   const name=w[0].toLowerCase();
+
+   if(name==="pi")return Math.PI;
+   if(name==="e")return Math.E;
+
+   if(!eat("("))throw Error("Жақша");
+
+   const v=expr();
+
+   if(!eat(")"))throw Error("Жақша");
+
+   const a=angleMode==="DEG"?
+    v*Math.PI/180:v;
+
+   const funcs={
+    sin:()=>Math.sin(a),
+    cos:()=>Math.cos(a),
+    tan:()=>Math.tan(a),
+    sqrt:()=>Math.sqrt(v),
+    log:()=>Math.log10(v),
+    ln:()=>Math.log(v),
+    abs:()=>Math.abs(v)
+   };
+
+   if(!funcs[name])throw Error("Функция");
+   return funcs[name]();
+  }
+
+  throw Error("Өрнек");
+ }
+
+ const result=expr();
+
+ if(i!==s.length||!Number.isFinite(result)){
+  throw Error("Есептеу");
+ }
+
+ return result;
+}
+
+/* КАЛЬКУЛЯТОРДЫ ЖЫЛЖЫТУ */
+function enableDrag(el){
+ let moving=false,x=0,y=0,left=0,top=0;
+
+ el.addEventListener("pointerdown",e=>{
+  if(e.button!==0||
+     e.target.closest("button,input,select"))return;
+
+  const r=el.getBoundingClientRect();
+
+  moving=true;
+  x=e.clientX;
+  y=e.clientY;
+  left=r.left;
+  top=r.top;
+
+  el.style.zIndex=++topZ;
+  el.setPointerCapture(e.pointerId);
+ });
+
+ el.addEventListener("pointermove",e=>{
+  if(!moving)return;
+
+  el.style.left=Math.max(
+   0,Math.min(innerWidth-el.offsetWidth,left+e.clientX-x)
+  )+"px";
+
+  el.style.top=Math.max(
+   0,Math.min(innerHeight-el.offsetHeight,top+e.clientY-y)
+  )+"px";
+ });
+
+ const stop=()=>moving=false;
+
+ el.addEventListener("pointerup",stop);
+ el.addEventListener("pointercancel",stop);
+ el.addEventListener("lostpointercapture",stop);
+}
+
+function openCalc(kind){
+ const c=$("calc-"+kind);
+
+ c.classList.add("visible");
+ c.style.zIndex=++topZ;
+
+ const r=c.getBoundingClientRect();
+
+ c.style.left=Math.max(
+  0,Math.min(r.left,innerWidth-r.width)
+ )+"px";
+
+ c.style.top=Math.max(
+  0,Math.min(r.top,innerHeight-r.height)
+ )+"px";
+}
+
+setupCalc("simple");
+setupCalc("science");
+
+/* ИНТЕРАКТИВТІ СЫЗУ ТАҚТАСЫ */
+(function(){
+ const board=$("board");
+ const canvas=$("drawing");
+ const ctx=canvas.getContext("2d");
+
+ let strokes=[];
+ let current=null;
+ let drawing=false;
+ let color="#19364c";
+ let size=5;
+ let eraser=false;
+
+ function redraw(){
+  const w=canvas.clientWidth;
+  const h=canvas.clientHeight;
+
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="white";
+  ctx.fillRect(0,0,w,h);
+
+  for(const s of strokes){
+   ctx.strokeStyle=s.color;
+   ctx.fillStyle=s.color;
+   ctx.lineWidth=s.width;
+   ctx.lineCap="round";
+   ctx.lineJoin="round";
+   ctx.beginPath();
+
+   if(s.points.length===1){
+    const p=s.points[0];
+    ctx.arc(p.x*w,p.y*h,s.width/2,0,2*Math.PI);
+    ctx.fill();
+   }else{
+    s.points.forEach((p,i)=>{
+     if(i)ctx.lineTo(p.x*w,p.y*h);
+     else ctx.moveTo(p.x*w,p.y*h);
+    });
+    ctx.stroke();
+   }
+  }
+ }
+
+ function resize(){
+  const d=Math.min(devicePixelRatio||1,2);
+
+  canvas.width=Math.max(
+   1,Math.round(canvas.clientWidth*d)
+  );
+
+  canvas.height=Math.max(
+   1,Math.round(canvas.clientHeight*d)
+  );
+
+  ctx.setTransform(d,0,0,d,0,0);
+  redraw();
+ }
+
+ function point(e){
+  const r=canvas.getBoundingClientRect();
+
+  return {
+   x:Math.max(0,Math.min(
+    1,(e.clientX-r.left)/r.width
+   )),
+   y:Math.max(0,Math.min(
+    1,(e.clientY-r.top)/r.height
+   ))
+  };
+ }
+
+ canvas.onpointerdown=e=>{
+  if(!e.isPrimary)return;
+
+  drawing=true;
+  canvas.setPointerCapture(e.pointerId);
+
+  current={
+   color:eraser?"white":color,
+   width:eraser?size*5:size,
+   points:[point(e)]
+  };
+
+  strokes.push(current);
+  redraw();
+ };
+
+ canvas.onpointermove=e=>{
+  if(drawing&&current){
+   current.points.push(point(e));
+   redraw();
+  }
+ };
+
+ const stop=()=>{
+  drawing=false;
+  current=null;
+ };
+
+ canvas.onpointerup=stop;
+ canvas.onpointercancel=stop;
+ canvas.onlostpointercapture=stop;
+
+ $("openBoard").onclick=()=>{
+  board.classList.add("visible");
+  document.body.classList.add("board-open");
+  resize();
+ };
+
+ $("closeBoard").onclick=()=>{
+  board.classList.remove("visible");
+  document.body.classList.remove("board-open");
+ };
+
+ $("pen").onclick=()=>eraser=false;
+ $("eraser").onclick=()=>eraser=true;
+
+ document.querySelectorAll(".board-tools [data-color]")
+  .forEach(b=>{
+   b.onclick=()=>{
+    color=b.dataset.color;
+    eraser=false;
+
+    document.querySelectorAll(
+     ".board-tools [data-color]"
+    ).forEach(x=>{
+     x.classList.toggle("active",b===x);
+    });
+   };
+  });
+
+ $("penWidth").oninput=e=>size=Number(e.target.value);
+
+ $("undo").onclick=()=>{
+  strokes.pop();
+  redraw();
+ };
+
+ $("clear").onclick=()=>{
+  if(confirm("Тақтаны толық тазалаймыз ба?")){
+   strokes=[];
+   redraw();
+  }
+ };
+
+ $("save").onclick=()=>{
+  redraw();
+
+  const a=document.createElement("a");
+  a.href=canvas.toDataURL("image/png");
+  a.download="GEOMETRY-10-BY-AIARU-board.png";
+  a.click();
+ };
+
+ window.addEventListener("resize",()=>{
+  if(board.classList.contains("visible"))resize();
+ });
+
+ document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&board.classList.contains("visible")){
+   $("closeBoard").click();
+  }
+ });
+})();
+
+/* САЙТТЫ ІСКЕ ҚОСУ */
+render();
+tick();
+</script>
+</body>
+</html>
